@@ -1,12 +1,12 @@
 import { useLayoutEffect } from "react";
 import { useLocation } from "./lib/router";
 import { BankScreen, MistakesScreen } from "./screens/Bank";
+import { CourseScreen } from "./screens/Course";
 import { ExamRunScreen, ExamScreen } from "./screens/Exam";
-import { LearnScreen } from "./screens/Learn";
+import { LessonScreen } from "./screens/Lesson";
 import { ProgressScreen, SourceScreen } from "./screens/Progress";
 import { StudyScreen } from "./screens/Study";
-import { TodayScreen } from "./screens/Today";
-import { WordListScreen, WordsScreen } from "./screens/Words";
+import { TopicScreen } from "./screens/Topic";
 import { Overlays } from "./ui/Overlays";
 import { TabBar } from "./ui/TabBar";
 
@@ -20,8 +20,8 @@ export function App() {
   const session =
     route === "study" ? (
       <StudyScreen key={`study:${param ?? ""}`} param={param} />
-    ) : route === "learn" ? (
-      <LearnScreen />
+    ) : route === "lesson" ? (
+      <LessonScreen key={`lesson:${param ?? ""}`} id={param} />
     ) : route === "examrun" ? (
       <ExamRunScreen />
     ) : null;
@@ -29,10 +29,8 @@ export function App() {
     <>
       {session ?? (
         <div className="shell">
-          {route === "words" ? (
-            <WordsScreen />
-          ) : route === "wordlist" ? (
-            <WordListScreen />
+          {route === "topic" ? (
+            <TopicScreen id={param} />
           ) : route === "exam" ? (
             <ExamScreen />
           ) : route === "progress" ? (
@@ -44,7 +42,7 @@ export function App() {
           ) : route === "mistakes" ? (
             <MistakesScreen />
           ) : (
-            <TodayScreen />
+            <CourseScreen />
           )}
           <TabBar route={route} />
         </div>

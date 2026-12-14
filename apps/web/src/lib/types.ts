@@ -1,4 +1,4 @@
-// Content types. The data is built by content/scripts/build.mjs from the official question bank
+// Content types. The data is built by content/scripts/build.py and build_course.py from the official question bank
 // (see docs/CONTENT.md); the app only reads it.
 
 /** How a question is asked in the official bank. */
@@ -37,26 +37,35 @@ export interface Question {
   srcNote?: string;
 }
 
-export interface Word {
+/** One rule of a lesson, with the bank questions it was written from (and checked against). */
+export interface Point {
+  t: string;
+  src: number[];
+}
+
+/** A lesson card: a few related rules, the Korean terms the exam uses for them, maybe a picture. */
+export interface LessonCard {
+  title: string;
+  points: Point[];
+  terms?: { ko: string; ru: string }[];
+  img?: string;
+}
+
+export interface Topic {
   id: string;
-  /** Dictionary form, Hangul. */
+  title: string;
+  /** Korean name of the subject, as the exam words it. */
   ko: string;
-  /** Russian meaning in the sense used by the exam. */
-  ru: string;
-  /** Revised romanization. */
-  rr?: string;
-  /** Hanja for Sino-Korean words. */
-  hanja?: string;
-  /** Part of speech: noun, verb, adj, adv, other. Distractors in quizzes share it. */
-  pos?: string;
-  /** Inflected forms exactly as they appear in the questions, used to find the word in a text. */
-  forms: string[];
-  /** Short usage note in Russian. */
-  note?: string;
-  /** How many questions of the bank use the word. */
-  n?: number;
-  /** Ids of questions the word appears in (up to 40). */
+  intro: string;
+  cards: LessonCard[];
+  /** Question ids of the topic, in bank order. */
   qs: string[];
+}
+
+export interface Block {
+  id: string;
+  title: string;
+  topics: Topic[];
 }
 
 export interface ExamConfig {

@@ -8,8 +8,8 @@ export interface Settings {
   /** Russian translation of a question: shown on tap, or always. */
   ru: "tap" | "always";
   haptics: boolean;
-  newQuestions: number;
-  newWords: number;
+  /** Every topic and test open from the start, instead of one after another. */
+  freeOrder: boolean;
 }
 
 export interface ExamResult {
@@ -19,40 +19,45 @@ export interface ExamResult {
   total: number;
 }
 
+/** Best result of a topic or block test. */
+export interface TestResult {
+  /** Best share of right answers, 0–100. */
+  best: number;
+  passed: boolean;
+  at: number;
+  tries: number;
+}
+
 export interface Progress {
+  /** Scheduling of every question answered at least once (FSRS). */
   q: Record<string, Sched>;
-  w: Record<string, Sched>;
   /** Answers per local day, "2026-11-13": 12. */
   days: Record<string, number>;
-  /** New cards introduced today, so the daily limit holds across sessions. */
-  fresh: { day: string; q: number; w: number };
   exams: ExamResult[];
+  /** Course: lessons read (topic id → time) and tests taken (topic or block id → result). */
+  course: { read: Record<string, number>; tests: Record<string, TestResult> };
   settings: Settings;
   installHiddenAt?: number;
-  /** Words to hand over to KQuiz (lib/kquiz.ts): waiting to be copied, and already sent. */
-  kquiz: { list: string[]; sent: string[] };
 }
 
 export const KEY = "koroad-learn:v1";
-const DEFAULTS: Settings = { ru: "tap", haptics: true, newQuestions: 15, newWords: 10 };
+const DEFAULTS: Settings = { ru: "tap", haptics: true, freeOrder: false };
 
 export function localDay(t = Date.now()): string {
   const d = new Date(t);
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 }
 
-export function normalize(raw: unknown, now = Date.now()): Progress {
+/** Reads any saved progress, older versions included (their word data is dropped). */
+export function normalize(raw: unknown): Progress {
   const p = (raw && typeof raw === "object" ? raw : {}) as Partial<Progress>;
-  const day = localDay(now);
+  const s = { ...p.settings } as Partial<Settings>;
   return {
     q: p.q ?? {},
-    w: p.w ?? {},
     days: p.days ?? {},
-    fresh: p.fresh?.day === day ? p.fresh : { day, q: 0, w: 0 },
     exams: p.exams ?? [],
-    settings: { ...DEFAULTS, ...p.settings },
-    // Before the list existed, the words already studied here are the ones to send first.
-    kquiz: p.kquiz ?? { list: Object.keys(p.w ?? {}), sent: [] },
+    course: { read: p.course?.read ?? {}, tests: p.course?.tests ?? {} },
+    settings: { ru: s.ru ?? DEFAULTS.ru, haptics: s.haptics ?? DEFAULTS.haptics, freeOrder: s.freeOrder ?? DEFAULTS.freeOrder },
     ...(p.installHiddenAt ? { installHiddenAt: p.installHiddenAt } : {}),
   };
 }
@@ -74,7 +79,6 @@ export function getProgress(): Progress {
 
 export function update(fn: (p: Progress) => Progress | void) {
   const draft = structuredClone(state);
-  if (draft.fresh.day !== localDay()) draft.fresh = { day: localDay(), q: 0, w: 0 };
   state = fn(draft) ?? draft;
   try {
     localStorage.setItem(KEY, JSON.stringify(state));

@@ -13,9 +13,6 @@ done by a program or by a separate agent with one job, and every agent's output 
 | 2. Pictures | `extract.py`: cropped from the rendered page at the PDF's own image positions | `apps/web/public/img/` |
 | 3. Line breaks inside words (HWP breaks lines mid-word) | `extract.py`: Kiwi morphological analyzer decides each break | — |
 | 4. Check of 1–3 | `scripts/check_ko.py`: a second, independent extractor (pdfplumber) must contain every question and option; keys must be valid; "2가지" ↔ two answers | `work/check_ko.txt` |
-| 5. Vocabulary | `scripts/vocab.py`: Kiwi lemmas with their spellings in the bank, by frequency; no model | `work/vocab.candidates.json` |
-| 6. Glosses | 2 translator agents, Korean in, Russian out | `work/agents/vocab-out-*.json` |
-| 7. Gloss review | 1 separate reviewer agent | `work/agents/vocab-check-out.json` |
 | 8. Question translation | 10 translator agents, ~110 questions each, **without answer keys**, with a shared glossary | `work/agents/q-ru-*.json` |
 | 9. Translation review | 10 separate reviewer agents: Korean + key + Russian; meaning, numbers, negations, and whether the Russian alone leads to the keyed answer | `work/agents/q-check-*.json` |
 | 10. Number review | every field whose digits differ between Korean and Russian (495 of them, mostly 5만 → 50 000) goes to one more reviewer agent, which fixes the real errors | `work/agents/num-check-out.json` |
@@ -28,8 +25,20 @@ To rebuild after a new edition of the bank:
 ```sh
 python3 -I content/scripts/extract.py content/source/<bank>.pdf content/work
 python3 -I content/scripts/check_ko.py content/source/<bank>.pdf content/work
-python3 -I content/scripts/vocab.py content/work 3
 # translate + review with agents (briefs in content/work/agents/*.md), then:
 python3 -I content/scripts/build.py content/work
+python3 -I content/scripts/build_course.py
 ```
 Requires `pip install pdfplumber pillow kiwipiepy korean-romanizer` and poppler-utils.
+
+## Course
+
+The course (`apps/web/src/data/course.json`, built by `scripts/build_course.py`) is made the same way:
+
+| Step | Who | Output |
+|---|---|---|
+| Topics | 31 topics in 7 blocks (`course/topics.json`); 4 classifier agents put each question (Korean only) in one topic; big topics split by keyword | `course/topics.json` |
+| Lessons | 7 writer agents, one per block, Korean questions + keys + 해설 in, Russian rule cards out. Only facts the source proves; each rule cites 1–4 bank questions; Korean terms copied from the source (`course/briefs/lesson-brief.md`) | `course/lessons/b*.json` |
+| Lesson review | 7 separate verifier agents checked all 1024 rules against the cited questions: numbers, 이상/이하/초과/미만, negations, scope, glosses, pictures (`course/briefs/verify-brief.md`); their 87 fixes are applied | `course/review/b*.json` |
+
+The app's test checks that every question is in exactly one topic and every rule cites questions of its own topic.

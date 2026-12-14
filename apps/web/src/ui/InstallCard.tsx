@@ -4,11 +4,11 @@ import { CloseIcon } from "./icons";
 
 const TWO_WEEKS = 14 * 86_400_000;
 
-/** Offered on Today once something has been studied, never on first load; hidden for two weeks when dismissed. */
+/** Offered on the course screen once something has been studied, never on first load; hidden for two weeks when dismissed. */
 export function InstallCard() {
   const install = useInstall();
   const progress = useProgress();
-  const studied = Object.keys(progress.q).length + Object.keys(progress.w).length > 0;
+  const studied = Object.keys(progress.q).length > 0;
   if (install.standalone || !studied) return null;
   if (progress.installHiddenAt && Date.now() - progress.installHiddenAt < TWO_WEEKS) return null;
   if (!install.canPrompt && !install.ios) return null;

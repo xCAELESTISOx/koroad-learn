@@ -4,8 +4,8 @@ import { useEffect, useState } from "react";
 // works from any static host, GitHub Pages included.
 export type Route =
   | "today"
-  | "words"
-  | "wordlist"
+  | "topic"
+  | "lesson"
   | "exam"
   | "progress"
   | "source"
@@ -17,11 +17,11 @@ export type Route =
 
 export interface Location {
   route: Route;
-  /** On "study": what to study ("mistakes", "kind-sign", "q0001"); none means the day's queue. */
+  /** On "study": what to study (lib/session.ts); on "topic" and "lesson": the topic id. */
   param?: string;
 }
 
-const ROUTES = new Set<Route>(["words", "wordlist", "exam", "progress", "source", "study", "learn", "examrun", "bank", "mistakes"]);
+const ROUTES = new Set<Route>(["topic", "lesson", "exam", "progress", "source", "study", "learn", "examrun", "bank", "mistakes"]);
 
 export function parseHash(hash: string): Location {
   const [head, param] = hash.replace(/^#\/?/, "").split("/");
