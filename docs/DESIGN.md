@@ -5,10 +5,10 @@ Research summary (sources at the end). Each rule names where it lives in the cod
 ## Touch and thumbs
 - **Targets ≥ 48 px**, answer options are full-width rows ≥ 60 px with 12 px gaps, so a mis-tap
   doesn't commit a wrong answer (Apple HIG 44 pt, Material 48 dp, WCAG 2.2 SC 2.5.8). `theme.css` `--tap`, `.opt`.
-- **Primary actions in the bottom third**: "Дальше", "Проверить", the rating buttons and exam
+- **Primary actions in the bottom third**: "Дальше", "Проверить" and exam
   navigation sit in a sticky action bar above the home indicator (`.actionbar`, safe-area insets).
   Reading content (question, picture) stays on top.
-- **Bottom tab bar** for the four sections; hidden during a session or exam so nothing competes with the answers (`App.tsx`).
+- **Bottom tab bar** for the three sections; hidden during a session or exam so nothing competes with the answers (`App.tsx`).
 - Every swipe has a button: the sheet closes by swipe, backdrop, Escape or its controls.
 
 ## Feedback
@@ -20,13 +20,17 @@ Research summary (sources at the end). Each rule names where it lives in the cod
 - **No auto-advance** after a wrong answer: the explanation (해설, Korean + Russian) stays until "Дальше".
 
 ## Learning
-- **FSRS** scheduler (ts-fsrs, 90 % target retention, the Anki default).
-- **Multiple choice is graded automatically** (wrong = Again, right but slow > 45 s = Hard, else Good); words that were
-  answered right ask "Снова / Трудно / Знаю" with the next interval on each button.
-- Sessions of **20 answers** (5–10 minutes); due reviews before new cards; daily limit for new cards (adjustable).
-- Missed cards come back **in the same session** a few cards later, and again by schedule.
-- Words are taught in **frequency order** from the bank's own texts, each shown inside a real exam question.
-  Every known word in a question is underlined and opens its translation on tap.
+- **A course, not a pile of cards** (`lib/course.ts`): 31 topics in 7 blocks, ordered like a driving-school
+  syllabus. Each topic: a short lesson (rule cards, one per screen) → practice on the topic's own bank
+  questions in rounds of 10 → a 10-question topic test (pass 80 %). After each block a 20-question block
+  test drawn evenly from its topics (interleaving), the mock exam at the end. A step opens when the one
+  before is passed (mastery learning); "Все открыты" in Progress turns that off.
+- Rules come before questions (worked examples first), then retrieval practice with immediate feedback and
+  the official 해설; each rule cites the bank questions it came from, and tapping the number opens them.
+- **FSRS** scheduler (ts-fsrs, 90 % target retention, the Anki default) over every answered question:
+  wrong = Again, right but slow > 45 s = Hard, else Good. The daily "Повторение" brings back due questions
+  of passed topics, so earlier topics are not forgotten (spacing).
+- Missed questions come back **in the same practice round** a few questions later; tests count first answers only.
 - **Mock exam** as the real one: same mix of question kinds, 40-minute countdown, no feedback until the end,
   question palette, warnings at 5 and 1 minute, state saved on every answer (survives closing the app).
   Mistakes go to review.

@@ -3,11 +3,8 @@
   work/questions.ko.json          Korean, verbatim (extract.py + check_ko.py)
   work/agents/q-ru-NN.json        Russian translations (translator agents)
   work/agents/q-check-NN.json     independent review (verifier agents): fixes and flags
-  work/vocab.candidates.json      vocabulary from the texts (vocab.py)
-  work/agents/vocab-out-N.json    glosses (translator agents)
-  work/agents/vocab-check-out.json  independent review of the glosses
 
-Writes apps/web/src/data/{questions,vocab,meta}.json and work/report.md.
+Writes apps/web/src/data/{questions,meta}.json and work/report.md.
 Usage: python3 -I content/scripts/build.py content/work
 """
 
@@ -17,7 +14,6 @@ import sys
 from datetime import date
 from pathlib import Path
 
-from korean_romanizer.romanizer import Romanizer
 
 WORK = Path(sys.argv[1])
 AG = WORK / "agents"
@@ -111,53 +107,8 @@ for q in ko:
         out["srcNote"] = SOURCE_NOTES[q["no"]]
     questions.append(out)
 
-# ---- Vocabulary ----
-cands = {c["ko"]: c for c in json.loads((WORK / "vocab.candidates.json").read_text())}
-gloss = {}
-for f in sorted(AG.glob("vocab-out-*.json")):
-    for g in json.loads(f.read_text()):
-        gloss[g["ko"]] = g
-vfix = {}
-if (AG / "vocab-check-out.json").exists():
-    for c in json.loads((AG / "vocab-check-out.json").read_text()):
-        vfix[c["ko"]] = c
-
-kept_ids = {q["id"] for q in questions}
-words = []
-for lemma, c in cands.items():
-    g = gloss.get(lemma)
-    if not g or g.get("skip"):
-        continue
-    fix = vfix.get(lemma)
-    if fix and fix.get("problem") == "fragment":
-        continue
-    w = {"ko": lemma, "ru": g["ru"]}
-    if g.get("hanja"):
-        w["hanja"] = g["hanja"]
-    if g.get("note"):
-        w["note"] = g["note"]
-    if fix:
-        for k in ("ru", "hanja", "note"):
-            if k in fix:
-                if fix[k]:
-                    w[k] = fix[k]
-                else:
-                    w.pop(k, None)
-    qs = [i for i in c["qs"] if i in kept_ids]
-    if not qs:
-        continue
-    words.append({
-        "id": f"w{len(words) + 1:04d}",
-        **w,
-        "rr": Romanizer(lemma).romanize(),
-        "pos": c["pos"],
-        "forms": c["forms"],
-        "n": c["nq"],
-        "qs": qs,
-    })
-
 meta = {
-    "version": f"{date.today().isoformat()} · {len(questions)} вопросов · {len(words)} слов",
+    "version": f"{date.today().isoformat()} · {len(questions)} вопросов",
     "source": {
         "title": "[2026년 11월 30일 시행] 1·2종보통, 대형·특수 학과시험 문제은행 (한국어)",
         "short": "문제은행 도로교통공단, ред. 30.11.2026",
@@ -169,7 +120,7 @@ meta = {
             "2. Перевод на русский делали отдельные агенты, которым не показывали ключи ответов.",
             "3. Другие, независимые агенты сверили каждый перевод с корейским оригиналом и ключом: смысл, числа, отрицания, согласованность с правильным ответом. Найденные ошибки исправлены.",
             "   Отдельно проверены все поля, где цифры в переводе отличаются от корейских (суммы, сроки, скорости, границы «не более/менее»).",
-            "4. Словарь — леммы из текстов вопросов (морфологический анализатор Kiwi), переводы проверены отдельным агентом.",
+            "4. Курс: темы и правила к ним написаны отдельными агентами только по корейским вопросам банка и официальным объяснениям (해설); каждое правило ссылается на свои вопросы и сверено с ними другим, независимым агентом.",
             "Корейский текст — первоисточник. Перевод — подсказка; при сомнении опирайся на корейский.",
         ]),
         "flagged": sum(1 for q in questions if q.get("flag")),
@@ -188,9 +139,8 @@ meta = {
 
 DATA.mkdir(parents=True, exist_ok=True)
 (DATA / "questions.json").write_text(json.dumps(questions, ensure_ascii=False, separators=(",", ":")))
-(DATA / "vocab.json").write_text(json.dumps(words, ensure_ascii=False, separators=(",", ":")))
 (DATA / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1))
 (WORK / "report.md").write_text(
-    f"# Content build report\n\n{len(questions)} questions, {len(words)} words. Review: {stats}\n\n" + "\n".join(report) + "\n"
+    f"# Content build report\n\n{len(questions)} questions. Review: {stats}\n\n" + "\n".join(report) + "\n"
 )
-print(len(questions), "questions,", len(words), "words,", stats)
+print(len(questions), "questions,", stats)
