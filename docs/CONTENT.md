@@ -19,7 +19,8 @@ done by a program or by a separate agent with one job, and every agent's output 
 | 8. Question translation | 10 translator agents, ~110 questions each, **without answer keys**, with a shared glossary | `work/agents/q-ru-*.json` |
 | 9. Translation review | 10 separate reviewer agents: Korean + key + Russian; meaning, numbers, negations, and whether the Russian alone leads to the keyed answer | `work/agents/q-check-*.json` |
 | 10. Number review | every field whose digits differ between Korean and Russian (495 of them, mostly 5만 → 50 000) goes to one more reviewer agent, which fixes the real errors | `work/agents/num-check-out.json` |
-| 11. Assembly | `scripts/build.py`: applies fixes, structural guards (option counts must match) | `apps/web/src/data/*.json`, `work/report.md` | `apps/web/src/data/*.json`, `work/report.md` |
+| 11. Clarity pass (Dec 2026) | 16 editor agents re-read every question against the Korean and rewrote fields that were wrong or hard to understand (`polish-brief.md`); 8 separate verifier agents accepted, amended or rejected each edit (`pv-brief.md`) | `work/agents/polish-out-*.json`, `pv-out-*.json` → `polish-final.json`; suspected problems in the Korean source: `polish-source-flags.json` |
+| 12. Assembly | `scripts/build.py`: applies fixes, structural guards (option counts must match) | `apps/web/src/data/*.json`, `work/report.md` | `apps/web/src/data/*.json`, `work/report.md` |
 
 Video questions (№ 966–1000) are left out: they need the video from the KoROAD site.
 

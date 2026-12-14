@@ -42,6 +42,11 @@ if (AG / "num-check-out.json").exists():
     for c in json.loads((AG / "num-check-out.json").read_text()):
         numfix.setdefault(c["id"], []).append(c)
 
+polish = {}
+if (AG / "polish-final.json").exists():
+    for c in json.loads((AG / "polish-final.json").read_text()):
+        polish.setdefault(c["id"], []).append(c)
+
 SOURCE_NOTES = {
     # The question doesn't say "2가지", but the official key has two answers.
     n: "В официальном ключе два правильных ответа, хотя в вопросе не написано «2가지»."
@@ -80,6 +85,16 @@ for q in ko:
             r[k][int(i)] = c["fix"]
         stats["numbers"] = stats.get("numbers", 0) + 1
         report.append(f"- {q['id']} [numbers] {c['why']}")
+    # Clarity pass: editor agents rewrote wrong or hard-to-read fields, other agents verified each edit.
+    for c in polish.get(q["id"], []):
+        f = c["field"]
+        if f in ("q", "exp"):
+            r[f] = c["text"]
+        else:
+            k, i = re.match(r"(opts|notes)\[(\d+)\]", f).groups()
+            r[k] = list(r[k])
+            r[k][int(i)] = c["text"]
+        stats["polished"] = stats.get("polished", 0) + 1
     # Structural guards: a translation must have the same shape as the original.
     if len(r.get("opts", [])) != len(q["ko"]["opts"]) or len(r.get("notes", [])) != len(q["ko"].get("notes", [])):
         report.append(f"- {q['id']}: shape mismatch, left out")
