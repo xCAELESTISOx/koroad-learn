@@ -1,14 +1,17 @@
 import { useState } from "react";
 import { TOPIC_BY_ID } from "../lib/course";
+import { DIAGRAMS } from "../diagrams";
 import { go, href } from "../lib/router";
 import { update, useProgress } from "../lib/store";
 import { SessionTop } from "../ui/SessionTop";
 
 /** A topic's rules, one card per screen: short enough to read in one go before the practice. */
 export function LessonScreen({ id }: { id?: string }) {
-  const topic = id ? TOPIC_BY_ID.get(id) : undefined;
+  // "parking.1" opens the topic's lesson at its second card.
+  const [topicId, start] = (id ?? "").split(".");
+  const topic = topicId ? TOPIC_BY_ID.get(topicId) : undefined;
   const p = useProgress();
-  const [index, setIndex] = useState(0);
+  const [index, setIndex] = useState(() => Math.min(Number(start) || 0, (topic?.cards.length ?? 1) - 1));
   if (!topic) {
     return (
       <main className="screen focus">
@@ -20,6 +23,7 @@ export function LessonScreen({ id }: { id?: string }) {
     );
   }
   const card = topic.cards[index]!;
+  const Diagram = DIAGRAMS[`${topic.id}.${index}`];
   const last = index === topic.cards.length - 1;
   const read = !!p.course.read[topic.id];
   const move = (to: number) => {
@@ -44,6 +48,7 @@ export function LessonScreen({ id }: { id?: string }) {
       )}
       <article className="card lesson" aria-live="polite">
         <h2>{card.title}</h2>
+        {Diagram && <Diagram />}
         {card.img && <img className="qimg sign" src={card.img} alt="" />}
         <ul className="rules">
           {card.points.map((pt, i) => (
@@ -55,6 +60,12 @@ export function LessonScreen({ id }: { id?: string }) {
             </li>
           ))}
         </ul>
+        {card.why && (
+          <div className="why">
+            <b>Почему так</b>
+            <p>{card.why}</p>
+          </div>
+        )}
         {card.terms && card.terms.length > 0 && (
           <div className="terms" aria-label="Термины на экзамене">
             {card.terms.map((t) => (

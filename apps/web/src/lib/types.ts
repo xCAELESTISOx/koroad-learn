@@ -46,6 +46,8 @@ export interface Point {
 /** A lesson card: a few related rules, the Korean terms the exam uses for them, maybe a picture. */
 export interface LessonCard {
   title: string;
+  /** Why the rule exists, or a way to remember it. */
+  why?: string;
   points: Point[];
   terms?: { ko: string; ru: string }[];
   img?: string;

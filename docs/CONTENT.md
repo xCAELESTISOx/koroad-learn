@@ -41,4 +41,8 @@ The course (`apps/web/src/data/course.json`, built by `scripts/build_course.py`)
 | Lessons | 7 writer agents, one per block, Korean questions + keys + 해설 in, Russian rule cards out. Only facts the source proves; each rule cites 1–4 bank questions; Korean terms copied from the source (`course/briefs/lesson-brief.md`) | `course/lessons/b*.json` |
 | Lesson review | 7 separate verifier agents checked all 1024 rules against the cited questions: numbers, 이상/이하/초과/미만, negations, scope, glosses, pictures (`course/briefs/verify-brief.md`); their 87 fixes are applied | `course/review/b*.json` |
 
+| Plain-language rewrite | after the user's feedback, 7 agents rewrote every card in simpler Russian and added a "why" (reason from the 해설, safety logic or a memory hook), same cards in the same order (`briefs/rewrite-brief.md`) | `course/lessons/b*.json` |
+| Rewrite review | 7 separate verifier agents compared each rewrite with the verified version and the source; 44 fixes applied, mostly memory hooks that would lead to a wrong answer (`briefs/verify2-brief.md`) | `course/review/rewrite/b*.json` |
+| Diagrams | 26 SVG diagrams in `apps/web/src/diagrams` (shared kit, right-hand traffic, top-down), drawn by 3 agents from the card texts, checked against cards and source by 2 other agents from screenshots in both themes, then fixed (`briefs/diagram-brief.md`, `briefs/dverify-brief.md`) | `course/review/diagrams/*.json` |
+
 The app's test checks that every question is in exactly one topic and every rule cites questions of its own topic.
