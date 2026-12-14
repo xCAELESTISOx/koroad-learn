@@ -1,0 +1,38 @@
+[
+ {"key":"parking.3","verdict":"fix","problems":[
+  "Physics contradicts the 'why'. The chevrons point down, so the downhill side is the bottom, and the car faces UP the hill (front wheels and windshield at the top). In panel 1 the front wheels are turned right, toward the curb. A car facing uphill with its wheels turned toward the curb rolls back with its front swinging LEFT into the road, so it does not 'rest against the curb' as the card says. Fix: make the car face downhill. Either flip the chevrons and the 'спуск' label so downhill is at the top, or rotate the three cars 180 degrees so the windshield is toward the bottom. Then turning the wheels toward the curb really pushes the front wheel into the curb. Panel 3 (wheels turned toward the road) stays as the wrong example.",
+  "If you flip the slope, move the chocks in panel 2 to the new downhill side of each wheel. The card and 해설 349/352 say 'на стороне спуска' (경사의 내리막 방향).",
+  "In panel 1 the right front wheel pokes past the white edge line into the curb strip at about x=172. Pull it in 2-3 px."]},
+ {"key":"alcohol.0","verdict":"fix","problems":[
+  "The green 'меньше' segment below 0.03% looks like 'OK to drive'. That contradicts the card's why ('выпил — не управляешь ничем'). Fix: make that segment neutral grey and relabel it, for example 'меньше — по закону ещё не опьянение', so green is not used.",
+  "The bicycle icon (a blue pill with a dark dot) is unrecognisable at phone size, and the kickboard icon is barely readable. Fix: use clear side-view pictograms of a bicycle and an e-scooter.",
+  "The middle label is Korean only ('전동킥보드'), while the others are Russian. Fix: 'электросамокат' with '전동킥보드' below it in small muted text."]},
+ {"key":"highway.0","verdict":"fix","problems":[
+  "The label 'медленная — пропусти' sits in the lane-1 row (top right), but the slow blue car is in lane 2, so the reader can link the label to lane 1. Fix: move the label into lane 2, right next to the blue car (for example just right of it at y~128), or add a short leader line to the car.",
+  "Top panel: a dim brown ghost car in the acceleration lane behind the yellow car has no explanation and reads as a second car. Fix: remove it, or turn it into a faded motion trail of the same yellow car (lower opacity, same colour) with a small 'разгон' note."]},
+ {"key":"children.3","verdict":"fix","problems":[
+  "The red '주·정차 금지' box is drawn in the middle of the upper (oncoming) lane, not at a curb, so it does not read as a stopping/parking spot. Fix: put it as a strip along the bottom curb on our side (for example y~228-240 between the crosswalks, under the sidewalk edge) and move the label under the road next to it.",
+  "Footer wording: 'Стоять и останавливаться в зоне нельзя, и школьным автобусам.' is awkward. Fix: 'Останавливаться и стоять в зоне нельзя — даже школьным автобусам (кроме разрешённых мест).'",
+  "In the dark theme the dark-red box has low contrast against the asphalt. Make its border and fill brighter."]},
+ {"key":"penalties.6","verdict":"fix","problems":[
+  "The footer 'Высота столбика — сколько баллов набрано за период' is wrong: the bars are revocation thresholds, not points collected. Fix: 'Высота столбика — сколько баллов за период достаточно для отмены'.",
+  "Bar heights check out (40 line at 46 px; 121/201/271 to scale)."]},
+ {"key":"intersection.5","verdict":"fix","problems":[
+  "Directions, lanes and who yields are correct in all 4 panels.",
+  "Legend wording 'так же, если у вас знак 양보' is grammatically off. Fix: '▽ — вы уступаете; то же, если у вас знак 양보'.",
+  "The legend and the grey subtitles are very small in the phone card (about 10 px). Raise the legend font to the subtitle size or larger.",
+  "Panel 1: the turning blue car sticks out past the road corner onto the grass at top left (about x=115, y=150). Move it 8-10 px right/down so it sits inside the intersection."]},
+ {"key":"roundabout.0","verdict":"ok","problems":[
+  "Optional: the label 'Уже в кольце — едет первым' is far from the blue car (bottom left vs. car at about 215,280). A short leader line or moving the label closer would help."]},
+ {"key":"highway.2","verdict":"ok","problems":[
+  "Optional: the footer text is tiny in the phone card (about 8 px rendered). Increase its font size."]},
+ {"key":"emergency.0","verdict":"ok","problems":[
+  "Optional: in the bottom panel the top line is yellow (two-way centre line), yet the yellow car pulls 'к левому краю' toward it. Point 4 (one-way road: right edge, left if needed) would read more clearly if that line were white or the label said 'влево (к 1-й полосе)'.",
+  "Optional: the ambulance has no light bar. Add a small blue/red bar for instant recognition."]},
+ {"key":"schoolbus.3","verdict":"ok","problems":[
+  "Optional: '1 — не обязана' is unclear about who is not obliged. Better: '1 — стоять не обязан (не соседняя)'.",
+  "Optional: the red corner dots on the bus (flashing lights) are not explained. Add a tiny legend note, for example 'мигают огни'."]},
+ {"key":"pedestrians.4","verdict":"ok","problems":[]},
+ {"key":"markings.1","verdict":"ok","problems":[]},
+ {"key":"alcohol.1","verdict":"ok","problems":[]}
+]

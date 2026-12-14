@@ -25,6 +25,8 @@ Research summary (sources at the end). Each rule names where it lives in the cod
   questions in rounds of 10 → a 10-question topic test (pass 80 %). After each block a 20-question block
   test drawn evenly from its topics (interleaving), the mock exam at the end. A step opens when the one
   before is passed (mastery learning); "Все открыты" in Progress turns that off.
+- Each card explains **why** the rule exists or gives a memory hook (elaboration helps recall), and key cards carry a
+  **diagram** (dual coding: picture + words), drawn with one kit in `src/diagrams` so every scheme reads the same way.
 - Rules come before questions (worked examples first), then retrieval practice with immediate feedback and
   the official 해설; each rule cites the bank questions it came from, and tapping the number opens them.
 - **FSRS** scheduler (ts-fsrs, 90 % target retention, the Anki default) over every answered question:

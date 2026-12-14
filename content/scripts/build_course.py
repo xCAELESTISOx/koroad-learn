@@ -25,7 +25,7 @@ for b in blocks:
         lesson = lessons[t["id"]]
         cards = []
         for c in lesson["cards"]:
-            card = {"title": c["title"], "points": [{"t": p["t"], "src": p["src"]} for p in c["points"]]}
+            card = {"title": c["title"], **({"why": c["why"]} if c.get("why") else {}), "points": [{"t": p["t"], "src": p["src"]} for p in c["points"]]}
             for p in c["points"]:
                 for n in p["src"]:
                     assert f"q{n:04d}" in t["qs"], (t["id"], n)

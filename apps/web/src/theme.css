@@ -361,6 +361,9 @@ a[aria-disabled="true"] .dot { font-size: 12px; opacity: 0.7; }
 .rules li::before { content: ""; position: absolute; left: 2px; top: 0.62em; width: 7px; height: 7px; border-radius: 2px; background: var(--accent); }
 .srcref { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 6px; font-size: 12px; font-weight: 600; color: var(--text-faint); background: var(--surface-raised); text-decoration: none; white-space: nowrap; vertical-align: 1px; }
 .srcref:active { background: var(--surface-hover); }
+.why { padding: 12px 14px; border-radius: var(--radius-sm); background: var(--info-soft); border-left: 3px solid var(--info); }
+.why b { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--info); margin-bottom: 4px; }
+.why p { margin: 0; font-size: var(--fs-sm); line-height: 1.55; word-break: keep-all; overflow-wrap: break-word; }
 .terms { display: flex; flex-direction: column; gap: 6px; border-top: 1px solid var(--border); padding-top: 12px; }
 .term { font-size: var(--fs-sm); line-height: 1.45; }
 .term b { color: var(--accent-text); margin-right: 4px; }
@@ -375,3 +378,76 @@ a[aria-disabled="true"] .dot { font-size: 12px; opacity: 0.7; }
 .result.bad .pct { color: var(--wrong); }
 .result b { font-size: var(--fs-lg); }
 .result p { margin: 0; max-width: 34ch; }
+
+/* ---------- Lesson diagrams (src/diagrams) ---------- */
+:root {
+  --d-bg: #1a1e26;
+  --d-road: #3b404b;
+  --d-walk: #5b6170;
+  --d-grass: #27412f;
+  --d-line: #f2f3f5;
+  --d-yellow: #f6c23c;
+  --d-me: #f6b73c;
+  --d-car: #8fb0e8;
+  --d-path: #f6b73c;
+  --d-bad: #f87171;
+  --d-ok: #4ade80;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --d-bg: #eef0f3;
+    --d-road: #555b66;
+    --d-walk: #c9ccd3;
+    --d-grass: #cfe3c8;
+    --d-me: #f0a500;
+    --d-car: #5b86d6;
+    --d-path: #c47f00;
+    --d-bad: #d93636;
+    --d-ok: #1c9a4a;
+  }
+}
+.diagram { display: block; width: 100%; height: auto; border-radius: var(--radius); background: var(--d-bg); font-family: var(--font); }
+.diagram .d-road { fill: var(--d-road); }
+.diagram .d-walk { fill: var(--d-walk); }
+.diagram .d-grass { fill: var(--d-grass); }
+.diagram .d-lw { stroke: var(--d-line); stroke-width: 2; fill: none; }
+.diagram .d-lw.dash { stroke-dasharray: 10 8; }
+.diagram .d-ly { stroke: var(--d-yellow); stroke-width: 2; fill: none; }
+.diagram .d-ly.dash { stroke-dasharray: 10 8; }
+.diagram .d-ly.double { stroke-width: 5; stroke-dasharray: none; }
+.diagram .d-zebra { stroke: var(--d-line); stroke-width: 12; stroke-dasharray: 4 5; fill: none; }
+.diagram .d-stopline { stroke: var(--d-line); stroke-width: 4; }
+.diagram .d-veh .body { fill: var(--d-car); stroke: rgb(0 0 0 / 0.35); stroke-width: 1; }
+.diagram .d-veh.me .body { fill: var(--d-me); }
+.diagram .d-veh.emergency .body { fill: #f4f5f7; }
+.diagram .d-veh.emergency .beacon { fill: #e53e3e; }
+.diagram .d-veh.schoolbus .body { fill: #f4c430; }
+.diagram .d-veh.bus .body, .diagram .d-veh.truck .body { fill: #9aa3b5; }
+.diagram .d-veh .glass { fill: rgb(20 30 50 / 0.55); }
+.diagram .d-veh .seam { stroke: rgb(0 0 0 / 0.4); }
+.diagram .d-veh .rider { fill: #2f3640; }
+.diagram .d-veh.ghost { opacity: 0.38; }
+.diagram .d-person .halo { fill: rgb(255 255 255 / 0.85); }
+.diagram .d-person .head { fill: #2b6cb0; }
+.diagram .d-person.child .head { fill: #38a169; }
+.diagram .d-person.elder .head { fill: #805ad5; }
+.diagram .d-path { stroke: var(--d-path); stroke-width: 3; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.diagram .d-path.bad { stroke: var(--d-bad); stroke-dasharray: 6 5; }
+.diagram .d-arrowhead { fill: var(--d-path); }
+.diagram .d-arrowhead.bad { fill: var(--d-bad); }
+.diagram .d-dim { stroke: var(--text); stroke-width: 1.3; fill: none; }
+.diagram .d-dimtext { fill: var(--text); font-size: 12px; font-weight: 700; }
+.diagram .d-text { fill: var(--text); }
+.diagram .d-text.muted { fill: var(--text-muted); }
+.diagram .d-text.ok { fill: var(--d-ok); }
+.diagram .d-text.bad { fill: var(--d-bad); }
+.diagram .d-text.accent { fill: var(--accent-text); }
+.diagram .d-text.onroad { fill: #f2f3f5; }
+.diagram .d-nozone { fill: var(--d-bad); fill-opacity: 0.28; stroke: var(--d-bad); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.diagram .d-mark circle { stroke: none; }
+.diagram .d-mark.ok circle { fill: var(--d-ok); }
+.diagram .d-mark.bad circle { fill: var(--d-bad); }
+.diagram .d-mark path { stroke: #fff; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.diagram .d-box { fill: var(--surface); stroke: var(--border-strong); }
+.diagram .d-bar { stroke: none; }
+.lesson .diagram + .d-cap { margin-top: -6px; }
