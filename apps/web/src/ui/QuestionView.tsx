@@ -2,12 +2,11 @@ import { useState } from "react";
 import { META } from "../lib/data";
 import { useProgress } from "../lib/store";
 import type { Question } from "../lib/types";
-import { KoText } from "./KoText";
 
 export type Mark = "right" | "wrong" | "missed" | undefined;
 
 /**
- * A question as in the bank: picture, Korean text with tappable words, a Russian translation on
+ * A question as in the bank: picture, Korean text, a Russian translation on
  * demand, and the options as big full-width buttons. `order` is the option order on screen.
  */
 export function QuestionView({
@@ -55,7 +54,7 @@ export function QuestionView({
           {q.ko.notes.map((n, i) => (
             <li key={i}>
               <span lang="ko">
-                <KoText text={n} />
+                {n}
               </span>
               {showRu && q.ru.notes?.[i] && (
                 <span className="muted" lang="ru">
@@ -68,7 +67,7 @@ export function QuestionView({
         </ul>
       )}
       <p className="qtext" lang="ko">
-        <KoText text={q.ko.q} />
+        {q.ko.q}
       </p>
       {showRu && (
         <div className="qru" lang="ru">
@@ -79,7 +78,6 @@ export function QuestionView({
         <button className="pill" aria-pressed={showRu} onClick={() => setRu(!ru)} disabled={revealRu}>
           Перевод
         </button>
-        <span className="faint small">Нажми на подчёркнутое слово</span>
       </div>
       {two && <p className="hint-two">Выбери два правильных ответа</p>}
       <div className={`opts${locked ? " locked" : ""}`} role="group" aria-label="Варианты ответа">
@@ -118,7 +116,7 @@ export function Explanation({ q, right, order }: { q: Question; right: boolean; 
       <h3>{right ? "✓ Верно" : `✗ Неверно. Правильно: ${answer}`}</h3>
       {q.ko.exp && (
         <p className="exp" lang="ko">
-          <KoText text={q.ko.exp} />
+          {q.ko.exp}
         </p>
       )}
       {q.ru.exp && (

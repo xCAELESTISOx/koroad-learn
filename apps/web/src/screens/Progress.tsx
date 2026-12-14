@@ -1,5 +1,5 @@
-import { META, QUESTION_IDS, WORD_IDS } from "../lib/data";
-import { counts } from "../lib/queue";
+import { isPassed, TOPIC_BY_ID, TOPIC_COUNT } from "../lib/course";
+import { META } from "../lib/data";
 import { href } from "../lib/router";
 import { localDay, replaceProgress, streak, update, useProgress, type Settings } from "../lib/store";
 import { BackIcon } from "../ui/icons";
@@ -27,8 +27,8 @@ function Seg<T extends string | number | boolean>({ label, value, options, onCha
 export function ProgressScreen() {
   const p = useProgress();
   const [confirmReset, setConfirmReset] = useState(false);
-  const qc = counts(QUESTION_IDS, p.q, p.settings.newQuestions, p.fresh.q);
-  const wc = counts(WORD_IDS, p.w, p.settings.newWords, p.fresh.w);
+  const topics = [...TOPIC_BY_ID.keys()].filter((id) => isPassed(p, id)).length;
+  const seen = Object.keys(p.q).length;
   const days = Array.from({ length: 28 }, (_, i) => p.days[localDay(Date.now() - (27 - i) * 86_400_000)] ?? 0);
   const max = Math.max(1, ...days);
   const set = <K extends keyof Settings>(k: K, v: Settings[K]) => update((d) => void (d.settings[k] = v));
@@ -50,12 +50,14 @@ export function ProgressScreen() {
       </section>
       <section className="card stats">
         <div className="stat">
-          <b>{qc.learned}</b>
-          <span>вопросов выучено</span>
+          <b>
+            {topics}/{TOPIC_COUNT}
+          </b>
+          <span>тем сдано</span>
         </div>
         <div className="stat">
-          <b>{wc.learned}</b>
-          <span>слов выучено</span>
+          <b>{seen}</b>
+          <span>вопросов пройдено</span>
         </div>
         <div className="stat">
           <b>{streak(p.days)}</b>
@@ -65,8 +67,7 @@ export function ProgressScreen() {
       <p className="section-title">Настройки</p>
       <section className="card stack" style={{ gap: 16 }}>
         <Seg label="Русский перевод вопроса" value={p.settings.ru} options={[["tap", "По кнопке"], ["always", "Всегда"]]} onChange={(v) => set("ru", v)} />
-        <Seg label="Новых вопросов в день" value={p.settings.newQuestions} options={[5, 10, 15, 25, 40].map((n) => [n, String(n)])} onChange={(v) => set("newQuestions", v)} />
-        <Seg label="Новых слов в день" value={p.settings.newWords} options={[5, 10, 15, 20, 30].map((n) => [n, String(n)])} onChange={(v) => set("newWords", v)} />
+        <Seg label="Порядок тем" value={p.settings.freeOrder} options={[[false, "По порядку"], [true, "Все открыты"]]} onChange={(v) => set("freeOrder", v)} />
         <Seg label="Вибрация (на Android)" value={p.settings.haptics} options={[[true, "Вкл"], [false, "Выкл"]]} onChange={(v) => set("haptics", v)} />
       </section>
       <p className="section-title">Данные</p>
@@ -92,7 +93,7 @@ export function ProgressScreen() {
             onChange={async (e) => {
               try {
                 const data = JSON.parse(await e.target.files![0]!.text());
-                if (!data.q || !data.w) throw new Error();
+                if (!data || typeof data.q !== "object") throw new Error();
                 replaceProgress(data);
                 toast("Прогресс загружен");
               } catch {

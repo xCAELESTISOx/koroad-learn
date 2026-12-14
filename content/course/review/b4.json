@@ -1,0 +1,130 @@
+{
+ "block": "b4",
+ "checked": 100,
+ "issues": [
+  {
+   "topic": "signs-warn",
+   "card": 0,
+   "point": 0,
+   "verdict": "fix",
+   "problem": "단일로 means a road section without an intersection (between intersections), not a 'straight section'.",
+   "t": "Знак «пешеходный переход» (횡단보도표지) ставят на дорогах с переходом там, где нет светофора: на перекрёстке или на участке между перекрёстками (단일로) дороги с покрытием."
+  },
+  {
+   "topic": "signs-warn",
+   "card": 0,
+   "point": 4,
+   "verdict": "fix",
+   "problem": "Name '«падение с берега»' is not a translation of 강변도로표지 (riverside road) and conflicts with the card's own term gloss; 884/exp: 도로의 일변이 강변·해변·계곡 등 추락 위험지역.",
+   "t": "Знак «дорога вдоль берега» (강변도로표지, машина падает с обрыва): одна сторона дороги — берег реки, моря или ущелье, есть риск падения. Это предупреждающий знак (주의표지), не 보조/규제/지시."
+  },
+  {
+   "topic": "signs-warn",
+   "card": 2,
+   "point": 2,
+   "verdict": "fix",
+   "problem": "'надо объехать с двух сторон' is confusing; 885/exp: 동일방향 통행도로에서 양측방으로 통행하여야 할 지점 — traffic passes on both sides of the obstacle.",
+   "t": "Стрелка раздваивается вокруг препятствия — «движение с обеих сторон» (양측방통행표지): на дороге одного направления препятствие проезжают с обеих сторон."
+  },
+  {
+   "topic": "signs-warn",
+   "card": 3,
+   "point": 2,
+   "verdict": "fix",
+   "problem": "881 only marks as wrong rushing in while the barrier is lowering (신속히 진입) and accelerating when the alarm rings (가속하여 통과); 'нельзя заезжать' is a widening, stay with the source.",
+   "t": "Паровоз — «ж/д переезд» (철길건널목표지). При разрешающем сигнале въезжайте медленно. Неверно: быстро проскакивать, когда шлагбаум опускается, или разгоняться, когда звенит сигнал."
+  },
+  {
+   "topic": "signs-reg",
+   "card": 1,
+   "point": 0,
+   "verdict": "fix",
+   "problem": "'Велосипедов он не касается' is not stated in 892; the source only says option 'этот знак — для мотоциклов и велосипедов (이륜자동차 및 자전거)' is wrong and the correct one is 이륜자동차 및 원동기장치자전거.",
+   "t": "Мотоцикл — запрет для мотоциклов и мопедов (이륜자동차 및 원동기장치자전거), а не «мотоциклов и велосипедов»."
+  },
+  {
+   "topic": "signs-reg",
+   "card": 1,
+   "point": 3,
+   "verdict": "fix",
+   "problem": "Picture 909 shows a tractor and a power tiller with a driver (경운기), no handcart; 'трактор и тележка' misdescribes the sign.",
+   "t": "Трактор и мотоблок (경운기) — запрет для 경운기·트랙터 및 손수레; грузовик (화물자동차) там проехать может."
+  },
+  {
+   "topic": "signs-ind",
+   "card": 1,
+   "point": 4,
+   "verdict": "fix",
+   "problem": "Picture 915 is a loop-shaped detour arrow exiting left, not a letter P; calling it 'буква P' invites confusion with parking (option 1 주차장 is wrong).",
+   "t": "Стрелка 일방통행 — одностороннее движение по дороге прямо. Стрелка петлёй (похожа на букву P, но это не парковка) с выходом влево — «объезд» (우회로표지): где налево нельзя, едем объездом. Белая стрелка рядом с красной — белая имеет приоритет (통행우선)."
+  },
+  {
+   "topic": "markings",
+   "card": 3,
+   "point": 3,
+   "verdict": "fix",
+   "problem": "945: 차가 들어가 정차하는 것을 금지 — the ban is on entering AND stopping inside; 'заезжать в него и останавливаться нельзя' reads as a ban on entering at all.",
+   "t": "Квадрат со штриховкой — 정차금지지대: нельзя заезжать в этот квадрат и останавливаться в нём."
+  },
+  {
+   "topic": "markings",
+   "card": 4,
+   "point": 3,
+   "verdict": "fix",
+   "problem": "Meta wording 'на этот вопрос' is not a rule; state it: 940 marks 'можно ненадолго остановиться' as wrong and its 해설 cites 정차·주차금지 표시 (516). 13세 미만 is right.",
+   "t": "В такой детской зоне нельзя рассчитывать на «короткую остановку» (정차), чтобы посадить ребёнка: в пояснении указана разметка 정차·주차 금지. Ребёнок (어린이) — младше 13 лет (13세 미만)."
+  },
+  {
+   "topic": "markings",
+   "card": 2,
+   "point": null,
+   "field": "terms",
+   "verdict": "fix",
+   "problem": "유턴구역선 is the line marking a U-turn zone, not the zone itself.",
+   "terms": [
+    {
+     "ko": "유턴구역선",
+     "ru": "линия зоны разворота"
+    },
+    {
+     "ko": "유도선",
+     "ru": "направляющая линия"
+    },
+    {
+     "ko": "길가장자리구역선",
+     "ru": "линия края дороги"
+    },
+    {
+     "ko": "시선유도봉",
+     "ru": "направляющий столбик"
+    }
+   ]
+  },
+  {
+   "topic": "markings",
+   "card": 4,
+   "point": null,
+   "field": "terms",
+   "verdict": "fix",
+   "problem": "어린이 보호구역 = 'зона защиты детей' (consistent with 노인보호구역 'зона защиты пожилых' in signs-ind); 'детская зона' is vague.",
+   "terms": [
+    {
+     "ko": "고원식횡단보도",
+     "ru": "приподнятый переход"
+    },
+    {
+     "ko": "대각선횡단보도",
+     "ru": "диагональный переход"
+    },
+    {
+     "ko": "어린이 보호구역",
+     "ru": "зона защиты детей"
+    },
+    {
+     "ko": "어린이",
+     "ru": "ребёнок"
+    }
+   ]
+  }
+ ]
+}

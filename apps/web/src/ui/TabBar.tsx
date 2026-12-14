@@ -1,15 +1,14 @@
 import type { CSSProperties } from "react";
 import { href, type Route } from "../lib/router";
-import { ChartIcon, HomeIcon, TimerIcon, WordsIcon } from "./icons";
+import { ChartIcon, HomeIcon, TimerIcon } from "./icons";
 
 const TABS = [
-  { id: "today", label: "Учёба", Icon: HomeIcon },
-  { id: "words", label: "Слова", Icon: WordsIcon },
+  { id: "today", label: "Курс", Icon: HomeIcon },
   { id: "exam", label: "Экзамен", Icon: TimerIcon },
   { id: "progress", label: "Прогресс", Icon: ChartIcon },
 ] as const;
 
-const PARENT: Partial<Record<Route, Route>> = { wordlist: "words", bank: "today", mistakes: "today", source: "progress" };
+const PARENT: Partial<Record<Route, Route>> = { topic: "today", bank: "today", mistakes: "today", source: "progress" };
 
 export function TabBar({ route }: { route: Route }) {
   const active = PARENT[route] ?? route;
