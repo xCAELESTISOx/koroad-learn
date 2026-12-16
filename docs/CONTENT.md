@@ -43,6 +43,8 @@ The course (`apps/web/src/data/course.json`, built by `scripts/build_course.py`)
 
 | Plain-language rewrite | after the user's feedback, 7 agents rewrote every card in simpler Russian and added a "why" (reason from the 해설, safety logic or a memory hook), same cards in the same order (`briefs/rewrite-brief.md`) | `course/lessons/b*.json` |
 | Rewrite review | 7 separate verifier agents compared each rewrite with the verified version and the source; 44 fixes applied, mostly memory hooks that would lead to a wrong answer (`briefs/verify2-brief.md`) | `course/review/rewrite/b*.json` |
+| Russian-only text | the user takes the exam in Russian or English: 7 agents removed Korean words from the running text (Korean only as a short label in parentheses and in `terms`), money as «30 000 вон», no word-drilling hooks; shared glossary (`briefs/derus-brief.md`, `briefs/derus-glossary.md`) | `course/lessons/b*.json` |
+| Russian-only review | 7 separate verifier agents compared every changed item with the previous version and the source questions; 11 fixes applied (`briefs/derus-verify-brief.md`) | `course/lessons/b*.json` |
 | Diagrams | 26 SVG diagrams in `apps/web/src/diagrams` (shared kit, right-hand traffic, top-down), drawn by 3 agents from the card texts, checked against cards and source by 2 other agents from screenshots in both themes, then fixed (`briefs/diagram-brief.md`, `briefs/dverify-brief.md`) | `course/review/diagrams/*.json` |
 
 The app's test checks that every question is in exactly one topic and every rule cites questions of its own topic.

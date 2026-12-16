@@ -5,8 +5,8 @@ import type { Sched } from "./srs";
 // file and loaded back on the Progress screen.
 
 export interface Settings {
-  /** Russian translation of a question: shown on tap, or always. */
-  ru: "tap" | "always";
+  /** The Korean original of a question under the Russian text: shown on tap, or always. */
+  ko: "tap" | "always";
   haptics: boolean;
   /** Every topic and test open from the start, instead of one after another. */
   freeOrder: boolean;
@@ -41,7 +41,7 @@ export interface Progress {
 }
 
 export const KEY = "koroad-learn:v1";
-const DEFAULTS: Settings = { ru: "tap", haptics: true, freeOrder: false };
+const DEFAULTS: Settings = { ko: "tap", haptics: true, freeOrder: false };
 
 export function localDay(t = Date.now()): string {
   const d = new Date(t);
@@ -57,7 +57,7 @@ export function normalize(raw: unknown): Progress {
     days: p.days ?? {},
     exams: p.exams ?? [],
     course: { read: p.course?.read ?? {}, tests: p.course?.tests ?? {} },
-    settings: { ru: s.ru ?? DEFAULTS.ru, haptics: s.haptics ?? DEFAULTS.haptics, freeOrder: s.freeOrder ?? DEFAULTS.freeOrder },
+    settings: { ko: s.ko ?? DEFAULTS.ko, haptics: s.haptics ?? DEFAULTS.haptics, freeOrder: s.freeOrder ?? DEFAULTS.freeOrder },
     ...(p.installHiddenAt ? { installHiddenAt: p.installHiddenAt } : {}),
   };
 }

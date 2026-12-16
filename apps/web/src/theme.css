@@ -229,7 +229,7 @@ h1, h2, h3 { margin: 0; }
 /* Signs are small square pictures: keep them from pushing the options off screen. */
 .qimg.sign { max-height: 30vh; object-fit: contain; padding: 12px; }
 .qtext { font-size: 19px; line-height: 1.65; font-weight: 600; }
-.qru { padding: 10px 14px; border-left: 3px solid var(--info); background: var(--info-soft); border-radius: 0 12px 12px 0; font-size: var(--fs-sm); }
+.qalt { padding: 10px 14px; border-left: 3px solid var(--info); background: var(--info-soft); border-radius: 0 12px 12px 0; font-size: var(--fs-sm); }
 .hint-two { font-size: var(--fs-xs); font-weight: 700; color: var(--accent-text); }
 
 .opts { display: flex; flex-direction: column; gap: 12px; }
@@ -241,8 +241,8 @@ h1, h2, h3 { margin: 0; }
 .opt:active { transform: scale(0.985); }
 .opt .num { width: 28px; height: 28px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--surface-raised); font-weight: 800; font-size: 14px; color: var(--text-muted); margin-top: 1px; }
 .opt .txt { flex: 1; min-width: 0; }
-.opt .ko { font-size: 16.5px; line-height: 1.55; }
-.opt .ru { font-size: 14px; color: var(--text-muted); margin-top: 4px; }
+.opt .main { font-size: 16.5px; line-height: 1.55; }
+.opt .alt { font-size: 14px; color: var(--text-muted); margin-top: 4px; }
 .opt.sel { border-color: var(--accent-text); }
 .opt.sel .num { background: var(--accent); color: var(--on-accent); }
 .opt.right { border-color: var(--ok); background: var(--ok-soft); }
@@ -260,6 +260,8 @@ h1, h2, h3 { margin: 0; }
 .feedback.ok h3 { color: var(--ok); }
 .feedback.bad h3 { color: var(--wrong); }
 .feedback .exp { font-size: var(--fs-sm); }
+.exp-ko summary { font-size: var(--fs-sm); color: var(--text-muted); cursor: pointer; }
+.exp-ko .exp { margin-top: 6px; color: var(--text-muted); }
 .src { font-size: 12px; color: var(--text-muted); }
 
 /* The action bar sits in the thumb zone, above the home indicator. */
@@ -346,7 +348,7 @@ a[aria-disabled="true"] .dot { font-size: 12px; opacity: 0.7; }
 
 .topic-head { display: flex; flex-direction: column; gap: 4px; }
 .topic-head h2 { margin: 0; font-size: var(--fs-xl); line-height: 1.2; letter-spacing: -0.01em; }
-.topic-head .ko-label { margin: 0 0 6px; color: var(--accent-text); font-weight: 700; }
+.topic-head .ko-label { margin: 0 0 6px; color: var(--text-faint); font-size: var(--fs-sm); }
 .topic-head p { margin: 0; word-break: keep-all; overflow-wrap: break-word; }
 .topic-head .chip { margin-top: 10px; white-space: normal; line-height: 1.4; padding: 6px 12px; }
 
@@ -364,9 +366,10 @@ a[aria-disabled="true"] .dot { font-size: 12px; opacity: 0.7; }
 .why { padding: 12px 14px; border-radius: var(--radius-sm); background: var(--info-soft); border-left: 3px solid var(--info); }
 .why b { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--info); margin-bottom: 4px; }
 .why p { margin: 0; font-size: var(--fs-sm); line-height: 1.55; word-break: keep-all; overflow-wrap: break-word; }
-.terms { display: flex; flex-direction: column; gap: 6px; border-top: 1px solid var(--border); padding-top: 12px; }
-.term { font-size: var(--fs-sm); line-height: 1.45; }
-.term b { color: var(--accent-text); margin-right: 4px; }
+.terms { display: flex; flex-direction: column; gap: 4px; border-top: 1px solid var(--border); padding-top: 10px; }
+.terms::before { content: "По-корейски"; font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.term { font-size: 13.5px; line-height: 1.45; }
+.term b { color: var(--text-muted); font-weight: 600; margin-right: 4px; }
 .term span { color: var(--text-muted); }
 .lesson-nav { display: flex; gap: 8px; }
 .lesson-nav .btn:not(.primary) { width: 64px; flex: none; font-size: 26px; }
