@@ -104,7 +104,6 @@ export function StudyScreen({ param }: { param?: string }) {
         picked={picked}
         marks={marks}
         locked={checked}
-        revealRu={checked}
         onPick={(k) => {
           if (checked) return;
           const next = pick(picked, k, q.ans.length);

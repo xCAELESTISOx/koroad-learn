@@ -67,7 +67,7 @@ export function LessonScreen({ id }: { id?: string }) {
           </div>
         )}
         {card.terms && card.terms.length > 0 && (
-          <div className="terms" aria-label="Термины на экзамене">
+          <div className="terms" aria-label="Названия по-корейски">
             {card.terms.map((t) => (
               <span key={t.ko} className="term">
                 <b lang="ko">{t.ko}</b> <span>{t.ru}</span>

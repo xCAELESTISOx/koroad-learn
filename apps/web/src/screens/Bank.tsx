@@ -6,11 +6,11 @@ import type { Kind } from "../lib/types";
 import { BackIcon } from "../ui/icons";
 import { Tile } from "../ui/Tile";
 
-const KINDS: { kind: Kind; icon: string; ko: string }[] = [
-  { kind: "text", icon: "文", ko: "문장형" },
-  { kind: "sign", icon: "△", ko: "안전표지형" },
-  { kind: "photo", icon: "▣", ko: "사진형" },
-  { kind: "illust", icon: "✎", ko: "일러스트형" },
+const KINDS: { kind: Kind; icon: string }[] = [
+  { kind: "text", icon: "≡" },
+  { kind: "sign", icon: "△" },
+  { kind: "photo", icon: "▣" },
+  { kind: "illust", icon: "✎" },
 ];
 
 export function BankScreen() {
@@ -25,7 +25,7 @@ export function BankScreen() {
       </header>
       <p className="muted small">Тренировка по типу вопроса: сначала новые, потом уже виденные вперемешку.</p>
       <div className="stack">
-        {KINDS.map(({ kind, icon, ko }) => {
+        {KINDS.map(({ kind, icon }) => {
           const ids = QUESTION_IDS.filter((id) => QUESTION_BY_ID.get(id)!.kind === kind);
           const seen = ids.filter((id) => p.q[id]).length;
           return (
@@ -36,7 +36,7 @@ export function BankScreen() {
               title={META.kinds[kind]}
               detail={
                 <>
-                  <span lang="ko">{ko}</span> · пройдено {seen} из {ids.length}
+                  пройдено {seen} из {ids.length}
                 </>
               }
             />
@@ -70,8 +70,8 @@ export function MistakesScreen() {
               return (
                 <a key={id} href={href("study", id)}>
                   <span className={`lvl l${level(p.q[id])}`} aria-hidden="true" />
-                  <span className="m" lang="ko">
-                    {q.ko.q.length > 70 ? q.ko.q.slice(0, 70) + "…" : q.ko.q}
+                  <span className="m">
+                    {q.ru.q.length > 70 ? q.ru.q.slice(0, 70) + "…" : q.ru.q}
                   </span>
                   <span className="faint small">×{p.q[id]!.wrong}</span>
                 </a>

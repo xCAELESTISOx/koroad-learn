@@ -66,7 +66,7 @@ export function ProgressScreen() {
       </section>
       <p className="section-title">Настройки</p>
       <section className="card stack" style={{ gap: 16 }}>
-        <Seg label="Русский перевод вопроса" value={p.settings.ru} options={[["tap", "По кнопке"], ["always", "Всегда"]]} onChange={(v) => set("ru", v)} />
+        <Seg label="Корейский оригинал вопроса" value={p.settings.ko} options={[["tap", "По кнопке"], ["always", "Всегда"]]} onChange={(v) => set("ko", v)} />
         <Seg label="Порядок тем" value={p.settings.freeOrder} options={[[false, "По порядку"], [true, "Все открыты"]]} onChange={(v) => set("freeOrder", v)} />
         <Seg label="Вибрация (на Android)" value={p.settings.haptics} options={[[true, "Вкл"], [false, "Выкл"]]} onChange={(v) => set("haptics", v)} />
       </section>
